@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "kafka"
+version = "0.1.0"
+description = ""
+authors = ["Federico C. <federico.conoci@gmail.com>"]
+packages = [{ include = "capture", from = "src" }, {include = "replay",  from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+confluent-kafka = "^2.12.1"
+
+[tool.poetry.scripts]
+# Capture consumer (reads from Kafka → JSONL)
+app = "capture.capture_kcat:main"
+# Replay producer (reads JSONL → writes to Kafka)
+replay = "replay.replay_kcat:main"

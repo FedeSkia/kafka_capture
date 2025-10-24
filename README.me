@@ -1,0 +1,7 @@
+from the root project directory launch:
+docker build --no-cache -t capture:latest -f ./docker/capture/Dockerfile .
+docker build --no-cache -t replay:latest -f ./docker/replay/Dockerfile .
+
+to run it:
+docker run -v "$(pwd)/data:/data" -it capture:latest
+docker run -it -v "$(pwd)/data:/app/data" replay:latest
